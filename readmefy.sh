@@ -25,7 +25,7 @@ echo "# [${repository_name} - Content](${user_url}/${processed_rnws}#go-back-to-
 echo "" >> README.md
 
 index=$(wc -l < $1 | xargs)
-cat $1 | tac | while read line; do 
+cat $1 | tail -r | while read line; do 
   enumerated_line=$(echo "${index}. [ ] [${index}. ${line}]")
   master_line=$(
     echo "#${index}-${line}" \
@@ -59,7 +59,7 @@ cat $1 | tac | while read line; do
   let index=${index}-1
 done
 
-cat /private/var/tmp/README.md | tac >> README.md
+cat /private/var/tmp/README.md | tail -r >> README.md
 echo "" >> README.md
 echo "# [${repository_name}](${user_url}/${processed_rnws}#${processed_repository_name}---content)" >> README.md
 echo "" >> README.md
